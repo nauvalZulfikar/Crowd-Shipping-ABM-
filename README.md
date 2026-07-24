@@ -122,17 +122,36 @@ Implemented in **pure Python** with a mesa-compatible class structure. Phase B w
 
 ## Quick start
 
+**Prerequisites:** Python 3.9+ · no external solver or API key.
+
 ```bash
 python -m venv .venv
-.venv\Scripts\activate
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 # Run the 450-simulation sweep (~30-60 seconds)
 python -m src.experiment
 
-# Generate figures + findings
+# Generate figures + findings.md
 python -m src.plots
 ```
+
+**Expected output** (numbers are seed-dependent; these are from the committed run):
+
+```
+Running 450 simulations...
+Saved 450 rows to experiments/results.csv
+
+Summary (mean ± std per cell):
+...
+Wrote figures/heatmap.png
+Wrote figures/reward_curves.png
+Wrote figures/findings.md
+```
+
+`figures/findings.md` is regenerated with the quantified result, e.g. acceptance rising
+from **45.3%** at n_pax=20 to **79.8%** at n_pax=100, and reward saturation from **£15**
+onward — see the committed [`figures/findings.md`](figures/findings.md).
 
 ---
 
