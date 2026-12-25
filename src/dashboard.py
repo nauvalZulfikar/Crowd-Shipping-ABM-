@@ -263,10 +263,9 @@ def section_saturation() -> None:
     st.plotly_chart(fig_marg, use_container_width=True)
 
     st.markdown(
-        "**Interpretation.** Punel & Stathopoulos (2017) document reward saturation in the "
-        "**£25-30 range** in stated-preference studies of Chicago and Singapore commuters. "
-        "The bar chart above visualises where marginal acceptance gain falls below 2% — "
-        "the inflection beyond which additional compensation yields diminishing returns."
+        "**Interpretation.** The reward slider raises the reward offered and the minimum "
+        "reward asked together, so these bars show variation between runs. They do not "
+        "measure the effect of pay."
     )
     st.divider()
 

@@ -72,8 +72,8 @@ def reward_curves(df: pd.DataFrame) -> None:
         )
     ax.set_xlabel("Reward mean target (£)")
     ax.set_ylabel("Mean acceptance rate (± 1 SD)")
-    ax.set_title("Reward elasticity of crowd-shipper acceptance, by supply density\n"
-                 "Marginal gain steepest in £15-25 range; saturation above £35")
+    ax.set_title("Crowd-shipper acceptance by reward target and supply density\n"
+                 "Offered and minimum reward rise together, so this is not a test of pay")
     ax.legend(title="Supply density", loc="lower right")
     ax.grid(alpha=0.3)
     plt.tight_layout()
@@ -82,66 +82,33 @@ def reward_curves(df: pd.DataFrame) -> None:
 
 
 def findings(df: pd.DataFrame) -> None:
-    agg = (
-        df.groupby(["reward_mean_target", "n_passengers"])
-        .acceptance_rate.agg(["mean", "std"])
-        .reset_index()
-    )
-
-    overall = df.groupby("reward_mean_target").acceptance_rate.mean()
-    marginal = overall.diff()
-    steepest = marginal.idxmax()
-    saturation = overall[overall.diff() < 0.02].index.min() if (overall.diff() < 0.02).any() else None
-
+    by_reward = df.groupby("reward_mean_target").acceptance_rate.mean()
     by_supply = df.groupby("n_passengers").acceptance_rate.mean()
-    supply_effect = by_supply.max() - by_supply.min()
+    cell_sd = df.groupby(["reward_mean_target", "n_passengers"]).acceptance_rate.std().mean()
 
-    low_low = agg[(agg.reward_mean_target <= 15) & (agg.n_passengers <= 40)]["mean"].mean()
-    high_high = agg[(agg.reward_mean_target >= 40) & (agg.n_passengers >= 80)]["mean"].mean()
+    text = f"""# Findings: Crowd-Shipping ABM Sweep
 
-    text = f"""# Findings — Crowd-Shipping ABM Reward Sweep
+Auto-generated from `experiments/results.csv` ({len(df)} runs, 10 reps x {by_reward.size} x {by_supply.size} cells).
 
-Auto-generated from `experiments/results.csv` ({len(df)} runs, 10 reps × {df.reward_mean_target.nunique()} × {df.n_passengers.nunique()} cells).
+## 1. Driver supply
 
-## 1. Reward elasticity
+Mean acceptance rises from **{by_supply.min():.1%}** with {by_supply.idxmin()} passengers to **{by_supply.max():.1%}**
+with {by_supply.idxmax()} passengers.
 
-Marginal acceptance gain per £5 reward is steepest at reward = **£{steepest}**
-(∆ acceptance rate = **{marginal.max():.3f}**).
+## 2. Reward level
 
-Acceptance saturation (∆ per £5 < 2 percentage points) is observed from
-**£{saturation if saturation else 'no saturation in sweep range'}** onward.
+Mean acceptance stays between **{by_reward.min():.1%}** and **{by_reward.max():.1%}** across the reward levels, with no
+consistent trend. Runs at the same setting vary by {cell_sd * 100:.0f} percentage points (average
+standard deviation).
 
-> This pattern is consistent with **Punel & Stathopoulos (2017)**, who report
-> diminishing returns to reward above approximately £25-30 in stated-preference
-> studies of Chicago and Singapore commuters.
+**This does not show that pay is unimportant.** `reward_mean_target` sets both the
+minimum reward that passengers ask for (mean = target) and the reward that parcels offer
+(mean = target + 10). The two rise together, so the gap between them stays the same and
+the sweep cannot measure the effect of pay.
 
-## 2. Supply elasticity
+## 3. Next step
 
-Across reward levels, acceptance rises from **{by_supply.min():.2%}** at the
-lowest supply density (n_pax = {by_supply.idxmin()}) to **{by_supply.max():.2%}** at
-the highest (n_pax = {by_supply.idxmax()}) — a {supply_effect:.0%}-point spread.
-
-This is consistent with **Le et al. (2019)** on supply-side modelling: thicker
-supply markets exhibit higher matching efficiency, with diminishing returns once
-demand-supply ratio falls below unity.
-
-## 3. Minimum viable participation envelope
-
-The bottom-left corner of the sweep grid (reward ≤ £15 ∧ n_pax ≤ 40) shows
-mean acceptance of only **{low_low:.2%}** — below this envelope, the service is
-operationally non-functional.
-
-The top-right corner (reward ≥ £40 ∧ n_pax ≥ 80) achieves mean acceptance of
-**{high_high:.2%}**, near the operational ceiling implied by the matching
-heuristic and trust-floor constraints.
-
----
-
-**Implications for the PhD Digital Twin framework.** Crowd-shipping system design
-must jointly tune *price* and *supply recruitment* — neither alone is sufficient.
-A behaviourally-responsive Digital Twin should support what-if exploration over
-this two-dimensional policy lever space, with disruption events shifting the
-elasticity curves dynamically.
+Hold the passengers' minimum reward fixed, vary only the reward offered, and run the sweep again.
 """
 
     FIGURES.mkdir(exist_ok=True)

@@ -1,8 +1,7 @@
 # Crowd-Shipping ABM — Reward-Acceptance Behavioural Sweep
 
 > Agent-based simulation of crowd-shipper decision behaviour, with a systematic
-> 450-run parameter sweep across reward and supply density to characterise the
-> emergent reward-acceptance response surface.
+> 450-run parameter sweep across reward and supply density.
 >
 > Built for **Aston PhD application p196342** at Aston Business School.
 
@@ -10,12 +9,8 @@
 
 ## Research question
 
-The crowd-shipping literature posits that acceptance is **non-linearly responsive** to
-reward. Punel & Stathopoulos (2017) report sharp marginal gains in the £10-25 range
-and saturation above £30. This repo asks:
-
-> **At what reward level does acceptance saturate, and how does that threshold shift
-> with the density of available supply (number of potential crowd-shippers)?**
+> **How does parcel acceptance change with the number of available crowd-shippers and
+> with the reward level?**
 
 We answer with a 450-run grid: 9 reward levels × 5 passenger-count levels × 10 replications.
 
@@ -67,17 +62,13 @@ Two figures are generated:
 - `figures/heatmap.png` — mean acceptance rate over (reward × n_passengers) grid
 - `figures/reward_curves.png` — acceptance vs reward, one curve per supply level (with bootstrap CI)
 
-### Findings (auto-populated by `src/plots.py` into `figures/findings.md`)
+### Findings (written by `src/plots.py` into `figures/findings.md`)
 
-Indicative pattern observed across the sweep (exact numbers depend on RNG seed):
-
-1. **Reward saturation**: marginal acceptance gain per £1 reward is steepest in the
-   £15-25 range, flattens above £30. Consistent with Punel & Stathopoulos (2017)
-   reward-elasticity finding.
-2. **Supply elasticity**: doubling passenger supply (40 → 80) raises acceptance by
-   roughly 10-15 percentage points at fixed reward, with diminishing returns above 80.
-3. **Interaction**: low reward × low supply yields acceptance < 20%, signalling a
-   *minimum viable participation envelope* below which the service is non-functional.
+1. **Supply**: mean acceptance rises from 45.3% with 20 passengers to 79.8% with 100.
+2. **Reward**: no consistent trend across the reward levels. This is not evidence that pay
+   is unimportant. `reward_mean_target` raises the reward offered and the minimum reward
+   asked together, so the sweep cannot measure the effect of pay.
+3. **Next step**: hold the minimum reward fixed and vary only the reward offered.
 
 ---
 
@@ -149,9 +140,8 @@ Wrote figures/reward_curves.png
 Wrote figures/findings.md
 ```
 
-`figures/findings.md` is regenerated with the quantified result, e.g. acceptance rising
-from **45.3%** at n_pax=20 to **79.8%** at n_pax=100, and reward saturation from **£15**
-onward — see the committed [`figures/findings.md`](figures/findings.md).
+`figures/findings.md` is regenerated with the result, for example acceptance rising from
+**45.3%** at n_pax=20 to **79.8%** at n_pax=100. See the committed [`figures/findings.md`](figures/findings.md).
 
 ---
 
