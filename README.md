@@ -2,8 +2,6 @@
 
 > Agent-based simulation of crowd-shipper decision behaviour, with a systematic
 > 450-run parameter sweep across reward and supply density.
->
-> Built for **Aston PhD application p196342** at Aston Business School.
 
 ---
 
@@ -94,7 +92,7 @@ figures/
 
 Implemented in **pure Python** with a mesa-compatible class structure. Phase B will:
 
-- Port to **AnyLogic Multimethod** (ABM + DES + System Dynamics) for the full PhD prototype.
+- Port to **AnyLogic Multimethod** (ABM + DES + System Dynamics) for a full prototype.
 - Migrate the experiment runner to **mesa 3.x `batch_run`** for parallel execution + native agent registry.
 - Extend the network from random grid to **real Birmingham GTFS-derived bus routes**.
 
@@ -147,7 +145,7 @@ Wrote figures/findings.md
 
 ## Author
 
-Nauval Zulfikar — MSc Business Analytics (Aston, 2024, 1:1).
+Nauval Zulfikar — MSc Business Analytics (Aston, 2024, Distinction).
 [Portfolio](https://nauvalzulfikar.vercel.app) · [GitHub](https://github.com/nauvalZulfikar)
 
 ## License

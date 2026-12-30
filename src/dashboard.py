@@ -35,7 +35,7 @@ st.set_page_config(
 
 def sidebar_controls() -> dict:
     st.sidebar.title("🐜 Crowd-Shipping ABM")
-    st.sidebar.caption("Aston PhD application prototype — p196342")
+    st.sidebar.caption("Research prototype")
 
     st.sidebar.markdown("### Model parameters")
     n_passengers = st.sidebar.slider("Number of passengers", 10, 200, 50, 10)
@@ -75,10 +75,6 @@ def section_header() -> None:
     st.markdown(
         "**Agent-based simulation** of crowd-shipper decision behaviour with systematic "
         "parameter sweep characterising the reward-supply response surface."
-    )
-    st.caption(
-        "Built for **Aston PhD application p196342** · Supervisors Dr. Sajadi & Dr. Al-Bazi · "
-        "Aston Business School (Operations & SCM)"
     )
     st.divider()
 
@@ -274,8 +270,7 @@ def section_about() -> None:
     st.header("ℹ️ About", anchor="about")
     st.markdown(
         """
-This prototype was built for **PhD application p196342** at Aston Business School
-(Operations & SCM Department, supervisors Dr. Sajadi & Dr. Al-Bazi).
+This is a research prototype of crowd-shipper decision behaviour.
 
 ### Method
 - **Agent classes**: Passenger (with willingness threshold, reward minimum, trust score)
@@ -291,7 +286,7 @@ This prototype was built for **PhD application p196342** at Aston Business Schoo
 - **Le, Stathopoulos, Van Woensel & Ukkusuri (2019)** — supply-side modelling
 
 ### Author
-**Nauval Zulfikar** — MSc Business Analytics (Aston, 2024, 1:1 First Class).
+**Nauval Zulfikar** — MSc Business Analytics (Aston, 2024, Distinction).
 MSc dissertation supervised by Dr. Ammar Al-Bazi.
 
 [Portfolio](https://nauvalzulfikar.vercel.app) · [GitHub](https://github.com/nauvalZulfikar) · [LinkedIn](https://linkedin.com/in/nauval-zulfikar/)
