@@ -12,6 +12,9 @@
 
 We answer with a 450-run grid: 9 reward levels × 5 passenger-count levels × 10 replications.
 
+In the code and results, a "passenger" is a driver in the crowd-shipping sense: a person already
+making a trip of their own, who can accept or refuse to carry a parcel along the way.
+
 ---
 
 ## Method
